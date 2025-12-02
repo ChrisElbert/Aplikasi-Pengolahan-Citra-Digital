@@ -1510,30 +1510,86 @@ class ImageProcessingApp:
             
     # ===== ABOUT =====
     def show_info(self):
+        import webbrowser
         info_window = tk.Toplevel(self.root)
         info_window.title("Info Tim Developer")
-        info_window.geometry("400x300")
-        
+        info_window.geometry("550x450")
+        info_window.resizable(False, False)  
+
         info_text = """
-        Aplikasi Pengolahan Citra Digital
-        
-        Dikembangkan oleh:
-        IMKTI
-        
-        Anggota Tim:
-        1. Christian Elbert
-        2. Davit Martua Marpaung
-        3. Ignasius David Christian Hasugian
-        
-        Versi: 1.0
-        Tahun: 2025
-        
-        Aplikasi ini dibuat untuk memenuhi tugas
-        mata kuliah Pengolahan Citra Digital
+Aplikasi Pengolahan Citra Digital
+
+Dikembangkan oleh:
+IMKTI
+
+Anggota Tim:
+1. Christian Elbert
+2. Davit Martua Marpaung
+3. Ignasius David Christian Hasugian
+
+Versi: 1.0
+Tahun: 2025
         """
-        
-        tk.Label(info_window, text=info_text, justify=tk.LEFT, 
-                font=("Arial", 10)).pack(padx=20, pady=20)
+        tk.Label(
+            info_window,
+            text=info_text,
+            justify=tk.LEFT,
+            font=("Arial", 10),
+            wraplength=430
+        ).pack(padx=20, pady=(18, 4), anchor="w")
+
+        yt_label_title = tk.Label(
+            info_window,
+            text="Link Youtube:",
+            font=("Arial", 10, "bold")
+        )
+        yt_label_title.pack(padx=20, anchor="w")
+
+        yt_link = "https://youtu.be/zS6MouCmRa0?si=zHuZyhv1HZQblftW"
+        yt_link_label = tk.Label(
+            info_window,
+            text=yt_link,
+            fg="blue",
+            cursor="hand2",
+            font=("Arial", 10, "underline"),
+            wraplength=430,
+            justify=tk.LEFT
+        )
+        yt_link_label.pack(padx=20, anchor="w")
+        yt_link_label.bind("<Button-1>", lambda e: webbrowser.open(yt_link))
+
+        gh_label_title = tk.Label(
+            info_window,
+            text="Link Github:",
+            font=("Arial", 10, "bold")
+        )
+        gh_label_title.pack(padx=20, anchor="w", pady=(10, 0))
+
+        gh_link = "https://github.com/ChrisElbert/Aplikasi-Pengolahan-Citra-Digital/blob/main/ImageProcessingAppFix.py"
+        gh_link_label = tk.Label(
+            info_window,
+            text=gh_link,
+            fg="blue",
+            cursor="hand2",
+            font=("Arial", 10, "underline"),
+            wraplength=430,
+            justify=tk.LEFT
+        )
+        gh_link_label.pack(padx=20, anchor="w")
+        gh_link_label.bind("<Button-1>", lambda e: webbrowser.open(gh_link))
+
+        footer = """
+Aplikasi ini dibuat untuk memenuhi tugas
+mata kuliah Pengolahan Citra Digital
+        """
+        tk.Label(
+            info_window,
+            text=footer,
+            justify=tk.LEFT,
+            font=("Arial", 10),
+            wraplength=430
+        ).pack(padx=20, pady=10, anchor="w")
+
         
     def show_tutorial(self):
         tutorial_window = tk.Toplevel(self.root)
